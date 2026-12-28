@@ -91,3 +91,144 @@ Amount: GHS 200.00 | Method: GCB Bank Transfer | Fee: GHS 3.50 | Total: GHS 203.
 Total of all fees: GHS 10.50
 Invalid mobile money number rejected: Phone number must be 10 digits and start with 0.
 ```
+
+# QUESTION 4: ABSTRACTION – REPORT EXPORTERS
+
+## 1. Introduction
+
+This project demonstrates the concept of Abstraction in Object-Oriented Programming using PHP.
+
+The program allows lecturers to export students' laboratory scores into two different formats:
+- CSV format for spreadsheets.
+- Markdown format for GitHub.
+
+The program uses an interface, a trait, an abstract class and two concrete exporter classes.
+
+## 2. How to Run the Program
+
+1. Open the `q4-abstraction` folder in VS Code.
+2. Open the terminal.
+3. Run the following command:
+
+```bash
+php index.php
+```
+
+The program will display the CSV and Markdown reports and save both files inside the `output` folder.
+
+## 3. Classes and Components Used
+
+**1. Exportable Interface**
+
+The interface defines two methods:
+- `export(array $rows): string`
+- `getFileExtension(): string`
+
+It ensures that every exporter provides these methods.
+
+**2. Timestampable Trait**
+
+The trait contains the `stamp()` method, which returns the date and time information in the format:
+
+`Generated on 2026-12-27`
+
+**3. ReportExporter Abstract Class**
+
+This class implements the Exportable interface and uses the Timestampable trait.
+
+It contains:
+- The report title and date.
+- The abstract methods `formatHeader()` and `formatRow()`.
+- The `formatFooter()` method.
+- The final `export()` method.
+
+**4. CsvExporter Class**
+
+This class extends ReportExporter and formats the report using commas. Its file extension is `.csv`.
+
+**5. MarkdownExporter Class**
+
+This class extends ReportExporter and formats the report as a Markdown table. Its file extension is `.md`.
+
+**6. saveReport() Function**
+
+This function creates the output folder if it does not exist, saves the generated report and returns the file path.
+
+## 4. Program Output
+
+When the program is executed, the following output is displayed:
+
+```text
+QUESTION 4: ABSTRACTION
+
+CSV EXPORT:
+Student,Course,Score
+"Ama Mensah","DCIT 201","85"
+"Kojo Asare","MATH 122","78"
+"Abena Owusu","STAT 112","92"
+3 records
+Generated on 2026-12-27
+
+MARKDOWN EXPORT:
+# Lab Scores Report
+
+| Student | Course | Score |
+| --- | --- | --- |
+| Ama Mensah | DCIT 201 | 85 |
+| Kojo Asare | MATH 122 | 78 |
+| Abena Owusu | STAT 112 | 92 |
+3 records
+Generated on 2026-12-27
+
+Saved CSV: [path to output/lab-scores.csv]
+Saved Markdown: [path to output/lab-scores.md]
+
+Abstract class cannot be instantiated:
+Cannot instantiate abstract class ReportExporter
+```
+
+*Note: The saved file paths depend on where the project is located on your computer.*
+
+## 5. Generated Files
+
+The program generates two files inside the output folder:
+
+- `lab-scores.csv`
+- `lab-scores.md`
+
+These files contain the students' names, course codes and laboratory scores in their respective formats.
+
+## 6. Answers to the README Questions
+
+### Question 1: Why is export() final while formatHeader() and formatRow() are abstract?
+
+The `export()` method is declared final to prevent subclasses from changing the main export process.
+
+It ensures that every exporter follows the same steps:
+1. Build the header.
+2. Process each row.
+3. Generate the footer.
+
+The `formatHeader()` and `formatRow()` methods are abstract because different exporters need different formatting methods.
+
+For example, CsvExporter uses commas to separate values, while MarkdownExporter uses a Markdown table format.
+
+### Question 2: Compare the roles of the interface, abstract class and trait in your solution.
+
+**Interface:**
+
+The interface defines the methods that a class must implement. In this program, Exportable ensures that every exporter has an export() method and a getFileExtension() method.
+
+**Abstract Class:**
+
+The abstract class provides common properties and methods that can be shared by its subclasses. ReportExporter provides the general export process while allowing subclasses to define their own formatting.
+
+**Trait:**
+
+A trait allows code to be reused in different classes without inheritance. Timestampable provides the stamp() method for generating the report date.
+
+## 7. Conclusion
+
+This assignment demonstrates how abstraction can be implemented in PHP using interfaces, abstract classes and traits.
+
+The program successfully exports laboratory scores into CSV and Markdown formats, saves both files and demonstrates code reusability and abstraction in Object-Oriented Programming.
