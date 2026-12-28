@@ -35,3 +35,35 @@ Readonly student ID protected: Cannot modify readonly property StudentRecord::$s
 
 ## AI statement
 I used Claude to guide me through setup and Git, explain the assignment, give examples, check my work, split my Question 1 code into two files and tidy this README.
+
+## Question 2 — Inheritance
+
+**How to run:**
+```bash
+php q2-inheritance/index.php
+```
+
+`Product` contains the common name, price and SKU. `FoodItem` and `ElectronicItem` extend it and add their own details. `SmartPhone` extends `ElectronicItem`, so it also inherits from `Product`.
+
+**Why can `SmartPhone` use `$this->name` but not `$this->sku`?** `name` is protected, so it is accessible inside `Product` and its child classes. `sku` is private, so only code inside `Product` can access it. Child classes can still call the public `getSku()` method.
+
+**Why can't `FoodItem` override `getSku()`?** `getSku()` is declared `final` in `Product`, and PHP prevents a child class from overriding a final method.
+
+**Error when overriding it:**
+```text
+Fatal error: Cannot override final method Product::getSku() in C:\Users\hp\Documents\dcit201-assignment2-php-22450985\q2-inheritance\Product.php on line 45
+```
+
+**Output:**
+```text
+QUESTION 2: INHERITANCE
+Yoghurt (FD-101) - GHS 18.50 | Expires: 2026-12-20
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expires: 2027-06-30
+Wireless Headphones (EL-201) - GHS 250.00 | Warranty: 12 months
+Android Smartphone (PH-001) - GHS 1800.00 | Warranty: 24 months | Storage: 256 GB
+Yoghurt expired? Yes
+Rice expired? No
+Phone after 10% discount: Android Smartphone (PH-001) - GHS 1620.00 | Warranty: 24 months | Storage: 256 GB
+SmartPhone is a Product? Yes
+SmartPhone parent class: ElectronicItem
+```
