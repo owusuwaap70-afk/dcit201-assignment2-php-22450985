@@ -67,3 +67,27 @@ Phone after 10% discount: Android Smartphone (PH-001) - GHS 1620.00 | Warranty: 
 SmartPhone is a Product? Yes
 SmartPhone parent class: ElectronicItem
 ```
+
+## Question 3 — Polymorphism
+
+**How to run:**
+```bash
+php q3-polymorphism/index.php
+```
+
+The `PaymentMethod` interface requires every payment class to provide `getName()` and `getFee()`. `MobileMoney`, `CardPayment`, `CashPayment` and `BankTransfer` each implement those methods according to their own fee rules.
+
+**How does `checkout()` give different results?** `checkout()` accepts the interface type, not a specific payment class. It asks the supplied object for its name and fee, and PHP runs the version belonging to that object. This is polymorphism: one function works with different object types through a shared interface.
+
+**Adding a gift voucher:** create a `GiftVoucher` class that implements `PaymentMethod`, then add a `GiftVoucher` object to the payments array. `checkout()` does not need to change because it already works with any `PaymentMethod`.
+
+**Output:**
+```text
+QUESTION 3: POLYMORPHISM
+Amount: GHS 200.00 | Method: MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 5678 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: GCB Bank Transfer | Fee: GHS 3.50 | Total: GHS 203.50
+Total of all fees: GHS 10.50
+Invalid mobile money number rejected: Phone number must be 10 digits and start with 0.
+```
