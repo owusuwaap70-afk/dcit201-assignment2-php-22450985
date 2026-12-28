@@ -1,1 +1,37 @@
-# dcit201-assignment2-php-22450985
+# DCIT 201 Assignment 2 — PHP OOP
+**Name:** Priscilla Owusuwaa Nsiah  
+**Student ID:** 22450985  
+**Repository:** https://github.com/owusuwaap70-afk/dcit201-assignment2-php-22450985
+
+## Question 1 — Encapsulation
+
+**How to run:**
+```bash
+php q1-encapsulation/index.php
+```
+
+The `StudentRecord` class keeps `$scores` private so outside code cannot change course marks directly. `addScore()` checks the course code, the score range and duplicates before storing a mark. `$name` is private and changed through `setName()`, which trims and validates it.
+
+**Private vs readonly:** `private` controls visibility, so code outside the class cannot access the property. `readonly` controls reassignment, so the property cannot be changed after it is set. `$studentId` is public readonly because it can safely be read but must stay fixed. `$scores` is private because every new score must pass validation.
+
+**Output:**
+```text
+QUESTION 1: ENCAPSULATION
+Student: Ama Mensah (12345678)
+Add DCIT 201: Accepted
+Add MATH 122: Accepted
+Score above 100: Rejected
+Duplicate course: Rejected
+Bad course code: Rejected
+Course count: 2
+Average: 81.50
+DCIT 201 grade: A
+MATH 122 grade: B+
+Missing course grade: N/A
+Empty name rejected: Name cannot be empty.
+Private scores protected: Cannot access private property StudentRecord::$scores
+Readonly student ID protected: Cannot modify readonly property StudentRecord::$studentId
+```
+
+## AI statement
+I used Claude to guide me through setup and Git, explain the assignment, give examples, check my work, split my Question 1 code into two files and tidy this README.
